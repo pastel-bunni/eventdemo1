@@ -1,5 +1,5 @@
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  // Fade items in as they scroll into view
+  // fade
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -9,14 +9,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
   }, { threshold: 0.2 });
 
-  document.querySelectorAll('.reveal').forEach(el => {
+  document.querySelectorAll('.reveal, label, details').forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = `${i % 4 * 120}ms`;
     el.classList.add('hide');
     observer.observe(el);
   });
-
-  // The sun sets as you scroll down
+// sunset
   const sun = document.querySelector('.sun');
-  addEventListener('scroll', () => {
+  if (sun) addEventListener('scroll', () => {
     sun.style.transform = `translateY(${scrollY * 0.4}px)`;
   }, { passive: true });
 }
