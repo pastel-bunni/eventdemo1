@@ -62,3 +62,21 @@ footer{text-align:center;padding:1.2rem 5vw;background:var(--navy);color:var(--f
 header::before,header::after,.sea::before{content:"";position:absolute;bottom:0;left:25%;width:6px;height:140%;background:linear-gradient(transparent,var(--sun));transform-origin:bottom;animation:sweep 4s ease-in-out infinite alternate}
 header::after{left:72%;background:linear-gradient(transparent,var(--coral));animation-delay:-2s}
 @keyframes sweep{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+nav{align-items:center}
+.toggle{padding:.35rem 1.1rem}
+.menu{position:absolute;top:100%;right:5vw;display:grid;min-width:12rem;padding:.6rem;background:#2b0f4e;border:2px solid var(--sun);border-radius:18px;box-shadow:0 0 30px #ff3cac66;transform-origin:top right;transform:scale(.4);opacity:0;visibility:hidden;transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.menu.open{transform:none;opacity:1;visibility:visible}
+.menu a{padding:.5rem .8rem}
+.menu.open a{animation:slide .4s calc(var(--i)*60ms) both}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}}
+.ticker{margin-top:3.5rem;overflow:hidden;white-space:nowrap;background:var(--coral);color:var(--navy);font-weight:700}
+.ticker p{display:inline-block;padding:.4rem 0;animation:tick 30s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+section h2{font-size:1.8rem;margin:3rem 0 1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.cards article,.acts li,dd{background:#ffffff12;border:1px solid #c6ff3d55;border-radius:14px;padding:1rem}
+.cards h3{color:var(--coral)}
+dt{padding-top:1rem}
+.fly{position:fixed;z-index:-1;width:6px;height:6px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px 3px var(--sun);animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translate(30px,-50px);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
