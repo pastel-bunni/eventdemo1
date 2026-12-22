@@ -20,7 +20,7 @@ header p,#countdown,.button{position:relative}
 .front{animation-duration:6s}
 @keyframes drift{to{background-position-x:240px}}
 section{max-width:56rem;margin:auto;padding:5rem 5vw}
-h2{font-size:clamp(2.2rem,6vw,3.5rem);color:var(--sun);margin-bottom:1.5rem}
+.sub h1{font-size:clamp(2.2rem,6vw,3.5rem);color:var(--sun);margin-bottom:1.5rem}
 .acts{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .acts li{font-size:1.4rem;font-weight:700}
 .acts .big{grid-column:1/-1;font-size:clamp(2rem,7vw,4rem)}
@@ -39,3 +39,19 @@ summary{cursor:pointer;font-weight:700}
 .hide{opacity:0;transform:translateY(30px)}
 .reveal{transition:opacity .6s,transform .6s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave{animation:none}.reveal{transition:none}}
+nav a[aria-current]{color:var(--sun);text-decoration:underline}
+.sub{min-height:calc(100vh - 9rem);padding-top:3rem}
+.sea{position:relative;height:9rem;overflow:hidden;background:var(--coral)}
+h1{animation:rise .8s both}
+header p,#countdown,.button{animation:rise .8s .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.lineup-page .big a{display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.times-page dt,.times-page dd{animation:slide .6s both}
+@keyframes slide{from{opacity:0;transform:translateX(-40px)}}
+.total.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.15);color:var(--sun)}}
+.total{transform-origin:left}
+details[open] p{animation:rise .4s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+footer{text-align:center;padding:1.2rem 5vw;background:var(--navy);color:var(--foam);font-size:.95rem}
