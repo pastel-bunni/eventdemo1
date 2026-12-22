@@ -80,3 +80,11 @@ dt{padding-top:1rem}
 .fly{position:fixed;z-index:-1;width:6px;height:6px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px 3px var(--sun);animation:float 8s ease-in-out infinite}
 @keyframes float{50%{transform:translate(30px,-50px);opacity:.2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{overflow-x:clip}
+.sea{background:none;overflow:visible}
+.sea::before,.sea::after{content:"";position:absolute;bottom:0;left:25%;width:6px;height:85vh;pointer-events:none;background:linear-gradient(transparent,var(--sun));transform-origin:bottom;animation:sweep 4s ease-in-out infinite alternate}
+.sea::after{left:72%;background:linear-gradient(transparent,var(--coral));animation-delay:-2s}
+
+.cards article,.acts li,dd{transition:opacity .6s,transform .6s,translate .25s,box-shadow .25s,border-color .25s}
+.cards article:hover,.acts li:hover,dd:hover{translate:0 -6px;border-color:var(--sun);box-shadow:0 8px 28px #ff3cac77;transition-delay:0s!important}
