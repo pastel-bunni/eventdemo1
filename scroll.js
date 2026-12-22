@@ -4,6 +4,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.remove('hide');
+        setTimeout(() => { e.target.style.transitionDelay = ''; }, 1000); // stops hover lagging
         observer.unobserve(e.target);
       }
     });
