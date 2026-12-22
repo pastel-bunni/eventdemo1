@@ -71,3 +71,8 @@ if (sea && !sea.querySelector('.back')) {
   back.className = 'wave back';
   sea.prepend(back);
 }
+
+const checkout = document.getElementById('checkout');
+if (checkout) checkout.addEventListener('click', () => {
+  document.getElementById('checkout-msg').textContent = 'Thanks! This is a demo, so no tickets have been booked.';
+});
