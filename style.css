@@ -92,3 +92,6 @@ body{overflow-x:clip}
 .sea{background:linear-gradient(transparent,#2b0f4e 70%)}
 
 .cards article,.acts li,dd{transition:opacity .6s,transform .6s,translate .15s,box-shadow .15s,border-color .15s}
+
+.wave{z-index:1}
+footer{position:relative;z-index:2}
