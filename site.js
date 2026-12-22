@@ -56,3 +56,13 @@ toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open'))
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
 nav.append(toggle, menu);
+
+// home in menu
+if (![...menu.children].some(a => a.textContent === 'Home')) {
+  const home = document.createElement('a');
+  home.href = nav.querySelector('.logo').getAttribute('href');
+  home.textContent = 'Home';
+  if (!menu.querySelector('[aria-current]')) home.setAttribute('aria-current', 'page');
+  menu.prepend(home);
+  [...menu.children].forEach((a, i) => a.style.setProperty('--i', i));
+}
