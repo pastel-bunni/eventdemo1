@@ -33,7 +33,6 @@ inputs.forEach(input => input.addEventListener('input', () => {
   line.classList.add('pop');
 }));
 
-// menu
 const nav = document.querySelector('nav');
 const menu = document.createElement('div');
 menu.className = 'menu';
@@ -57,7 +56,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
 nav.append(toggle, menu);
 
-// home in menu
 if (![...menu.children].some(a => a.textContent === 'Home')) {
   const home = document.createElement('a');
   home.href = nav.querySelector('.logo').getAttribute('href');
@@ -65,4 +63,11 @@ if (![...menu.children].some(a => a.textContent === 'Home')) {
   if (!menu.querySelector('[aria-current]')) home.setAttribute('aria-current', 'page');
   menu.prepend(home);
   [...menu.children].forEach((a, i) => a.style.setProperty('--i', i));
+}
+
+const sea = document.querySelector('.sea');
+if (sea && !sea.querySelector('.back')) {
+  const back = document.createElement('div');
+  back.className = 'wave back';
+  sea.prepend(back);
 }
