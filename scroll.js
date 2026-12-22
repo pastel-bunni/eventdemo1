@@ -21,3 +21,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sun.style.transform = `translateY(${scrollY * 0.4}px)`;
   }, { passive: true });
 }
+
+// fireflies
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (let i = 0; i < 30; i++) {
+    const fly = document.createElement('i');
+    fly.className = 'fly';
+    fly.style.left = `${Math.random() * 100}%`;
+    fly.style.top = `${Math.random() * 100}%`;
+    fly.style.animationDelay = `-${Math.random() * 8}s`;
+    document.body.append(fly);
+  }
+}
